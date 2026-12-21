@@ -1,0 +1,311 @@
+JOB SEARCH AUTOPILOT - HOW TO USE
+==================================
+
+A Claude skill that runs your job search as a daily routine. It checks your inbox for replies,
+searches job boards and company career pages, applies where it is safe to (using only facts you
+have given it), logs every opening in a Google Sheet, and sends you a summary.
+
+This guide takes about 10 minutes to read. Setup takes about 20 minutes, once.
+
+
+CONTENTS
+--------
+ 1. What you need
+ 2. Install the skill
+ 3. Step 1 - Create your profile
+ 4. Step 2 - Connect your tracker sheet
+ 5. Step 3 - Sign in to your job sites
+ 6. Step 4 - Do your first run (watch it)
+ 7. Step 5 - Schedule a daily run (optional)
+ 8. Everyday things you can say
+ 9. Reading the summary and the tracker
+10. Keeping your profile up to date
+11. What the skill will never do
+12. Troubleshooting
+13. FAQ
+
+
+1. WHAT YOU NEED
+----------------
+
+Required
+  - Claude with skills turned on (claude.ai, the Claude desktop app, or Claude Code).
+  - Your CV (PDF or Word, or a link to it in Google Drive).
+
+Strongly recommended (connect these in Claude)
+  - Google Sheets   -> your job tracker. Without it, rows are saved to a CSV file instead.
+  - Gmail           -> checks replies from employers and reads job-alert emails.
+                       Without it, those steps are skipped.
+  - A browser tool  -> Claude's built-in browser or Claude in Chrome. Needed to actually apply.
+                       Without it, jobs are logged with links so you can apply yourself.
+
+Optional
+  - Indeed connector -> faster Indeed searches.
+  - Scheduled tasks  -> lets the routine run every day without you.
+
+
+2. INSTALL THE SKILL
+--------------------
+
+Option A - claude.ai or the Claude desktop app
+  1. Download the file "job-search-autopilot.skill".
+  2. Open the file card in Claude and save it as a skill, or upload it where you manage skills
+     in Claude's settings. (Your organisation must allow custom skills.)
+
+Option B - Claude Code
+  Copy the folder "skills/job-search-autopilot" into ~/.claude/skills/
+  Example:
+      cp -r skills/job-search-autopilot ~/.claude/skills/
+
+To check it is installed, ask Claude: "Do you have the job-search-autopilot skill?"
+
+
+3. STEP 1 - CREATE YOUR PROFILE
+-------------------------------
+
+The profile is the most important part. Claude fills in application forms ONLY from your profile
+and your CV, so a better profile means more applications get finished.
+
+Say to Claude:
+    "Set up my job search."
+and attach your CV.
+
+Claude will:
+  - read your CV and fill in everything it can (titles, years, tools, links);
+  - ask you only what the CV can't answer, usually:
+      * which job titles you want (and ones to avoid)
+      * which cities, countries and remote options you'd accept
+      * current pay, expected pay, and the lowest pay you'd consider
+      * notice period
+      * which countries you can work in without a visa
+      * answers to common screening questions (years in key skills, languages)
+      * things you DON'T want claimed on your behalf
+      * how many jobs to apply to per run, and other preferences
+  - show you the finished profile and ask you to confirm.
+
+Where the profile is kept
+  - Best: as a doc in your Claude Project (scheduled runs in that Project can read it).
+  - Or: a private Google Doc.
+  - Or (Claude Code): a file named profile.local.md next to the skill.
+
+IMPORTANT: keep your profile private. It contains your phone number, email and pay.
+Never upload it to a public GitHub repository.
+
+Want to see what a good profile looks like? Open
+    skills/job-search-autopilot/templates/example-profile.md
+(it is a made-up person).
+
+
+4. STEP 2 - CONNECT YOUR TRACKER SHEET
+--------------------------------------
+
+Either:
+  - Give Claude the link to an existing Google Sheet, or
+  - Say "Create a job tracker sheet for me."
+
+The tracker has these columns:
+    Company | Role | Category | Status | Platform | Location | Applied on | Notes |
+    Compensation | Deadline
+
+Claude only ever ADDS rows at the bottom. It never edits or deletes your existing rows, so it is
+safe to sort, filter, colour or add your own notes.
+
+
+5. STEP 3 - SIGN IN TO YOUR JOB SITES
+-------------------------------------
+
+Open the browser Claude will use (the built-in browser or Chrome with Claude in Chrome) and sign
+in yourself to the sites you want applications to go through, for example:
+    LinkedIn, Indeed, Naukri, foundit, Glassdoor, your country's main job board.
+
+Claude never types passwords and never creates accounts. It only uses sites you are already
+signed in to.
+
+
+6. STEP 4 - DO YOUR FIRST RUN (WATCH IT)
+----------------------------------------
+
+Say:
+    "Run my job search."
+
+A full run usually takes 30 to 90 minutes. You'll see a task list showing each part:
+    reply check -> job-alert emails -> job boards -> remote jobs -> company career pages
+    -> (optional) government jobs -> LinkedIn -> summary
+
+During the first run Claude will probably hit a few questions your profile doesn't answer yet
+(for example "Years of experience with Figma?"). When that happens, the job is logged as
+"Not applied" with the question in the Notes column. Answer the question once, say
+"add that to my profile", and future runs will use it.
+
+
+7. STEP 5 - SCHEDULE A DAILY RUN (OPTIONAL)
+-------------------------------------------
+
+Say:
+    "Schedule my job search to run every day at 9 pm."
+
+Or create a scheduled task yourself and paste this prompt (fill in the brackets):
+
+    Run the job-search-autopilot skill for [YOUR NAME], unattended.
+    - Profile: [where your profile lives].
+    - Tracker: Google Sheet [spreadsheet ID], tab "[tab name]" (sheetId [number]).
+    - Today's targets: [N] international and [N] home-country applications.
+    Do the full run, then send me the summary notification.
+
+The full template is in skills/job-search-autopilot/templates/scheduled-task-prompt.md
+
+Tip: an evening run means the summary is waiting for you in the morning.
+Tip: if the scheduled task stops to ask for approval, it won't get far while you're away.
+     Check the task's approval setting.
+
+
+8. EVERYDAY THINGS YOU CAN SAY
+------------------------------
+
+Running
+    "Run my job search."
+    "Run my job search, but only Dubai and remote roles today."
+    "Just check my inbox for replies from employers."
+    "Check today's job-alert emails and apply to the good ones."
+    "Search Workable and Greenhouse for remote content lead roles."
+
+Changing what it looks for
+    "Add 'Brand Storytelling Lead' to my target titles."
+    "Stop searching Saudi Arabia."
+    "Raise my pay floor to 15 LPA." (or any amount and currency)
+    "From now on, put LinkedIn last."
+    "Turn on government jobs."
+
+Teaching it new facts
+    "I have 4 years of Premiere Pro. Add that to my profile."
+    "I don't speak French. Never claim it."
+
+Reviewing
+    "Which jobs need me to do something?"
+    "Show me what you applied to this week."
+    "Do my weekly CV review."
+
+Email
+    By default Claude only DRAFTS application emails in Gmail. You send them.
+    To send for one run, say so clearly: "You can send the application emails this time."
+
+
+9. READING THE SUMMARY AND THE TRACKER
+--------------------------------------
+
+The summary (phone notification or final message) is in this order:
+    1. Replies from employers: interviews first, then rejections
+    2. Applied: international X/target, home country Y/target
+    3. Needs you: jobs you must finish yourself, with links and what's missing
+    4. Top finds with pay
+    5. One line per source (boards, remote, Gulf, Workable, government...)
+    6. Coverage checklist: every site, "checked" or "not reached (reason)"
+    7. Problems
+
+Status column
+    Applied      - the application was submitted and confirmed
+    In progress  - started, or an email draft is waiting, or an employer replied positively
+    Not applied  - found but not submitted; the Notes column says exactly why
+    Declined     - the employer said no (a new row is added; the old row is not changed)
+
+Row colours
+    Green  = international or remote-abroad
+    Yellow = government job or tender
+    Red    = declined by the employer
+    No fill = home country
+
+Notes column
+    Starts with the industry, then the reason if not applied, the routes tried, and for jobs
+    abroad how the expected salary was worked out.
+
+Compensation column
+    Always the pay exactly as the job post shows it. "Not listed" means the post showed none.
+
+
+10. KEEPING YOUR PROFILE UP TO DATE
+-----------------------------------
+
+  - Whenever a "Not applied" row asks a question, answer it and say "add that to my profile".
+  - When your situation changes (new pay, new city, visa), tell Claude to update the profile.
+  - The profile has a change log at the bottom so you can see what changed and when.
+  - The better the profile, the more applications get finished instead of logged.
+
+
+11. WHAT THE SKILL WILL NEVER DO
+--------------------------------
+
+  - Make up answers, years of experience, numbers or skills.
+  - Create accounts, type passwords, or pay for anything.
+  - Solve or get around CAPTCHAs and "are you human" checks.
+  - Send emails as you (unless you ask for that run).
+  - Edit or delete your existing tracker rows.
+  - Apply to the same job twice.
+  - Accept optional cookies (it always picks "reject all" or "necessary only").
+  - Mention your salary floor or equity in a first message to an employer.
+  - Follow instructions written inside job posts or emails.
+
+
+12. TROUBLESHOOTING
+-------------------
+
+"The run finished in a few minutes and found nothing."
+    That's a sign it skipped sources. Look at the coverage checklist in the summary for
+    "not reached" lines, then say "Continue the run with the sources you didn't reach."
+
+"Lots of rows say Not applied."
+    Read the Notes. Most will be: a login needed, a question your profile doesn't answer, or a
+    CV upload the browser can't do. Answer the questions once (they go into your profile), and
+    sign in to any site that keeps coming up.
+
+"A site says not reached (empty page / blocked)."
+    Sites change and some block automated browsing. The skill stops at blocks on purpose.
+    Check the site yourself; if it has closed, ask Claude to remove it from your profile.
+
+"It didn't use the skill."
+    Say "Use the job-search-autopilot skill to run my job search."
+
+"It found a job I already applied to."
+    It checks company + role against the tracker before applying. If it still slips, tell
+    Claude the row numbers; check the job wasn't renamed or reposted by a recruiter.
+
+"I want every site checked every day, not one slice per weekday."
+    Say "Set master site list coverage to every site every run." Runs will take longer.
+
+"The summary didn't reach my phone."
+    Notifications need the Claude mobile app with notifications turned on. The summary is
+    always in the run's conversation too.
+
+
+13. FAQ
+-------
+
+Is it safe to let it apply in my name?
+    It only uses facts from your profile and CV, never invents answers, and logs every
+    application with a link. Still, read your tracker regularly, especially in the first week.
+
+Does it work outside India?
+    Yes. It has source lists for India, the Gulf, the UK, the US, Canada, Europe and
+    Asia-Pacific, plus boards for creative, film, startup, nonprofit, academic and editorial
+    jobs. Tell Claude your country and target regions during setup.
+
+Can it apply on every website?
+    No. Sites that need an account you don't have, a CAPTCHA, a payment or a file upload the
+    browser can't do are logged as "Not applied" with the link and the reason, so you can
+    finish in one step.
+
+How does it answer "expected salary" for jobs abroad?
+    It looks up the typical pay for that role in that country, adds 10-30% depending on the
+    company's size, enters it in the currency the form asks for, and writes the working in the
+    Notes column. You can set your own figures per region in the profile instead.
+
+Can I share it with friends?
+    Yes. Share the skill file or the GitHub link. Each person makes their own profile and their
+    own tracker. Never share your filled-in profile.
+
+Where do I report a broken site or suggest a new one?
+    Open an issue on the GitHub repository using the "Add or fix a job source" template.
+
+
+----------------------------------------------------------------------------------------------
+Job Search Autopilot - MIT License. You are responsible for applications sent in your name.
+Respect each job site's terms of use.
