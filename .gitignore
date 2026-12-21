@@ -1,0 +1,24 @@
+# Personal data: never commit a filled-in profile, CV or tracker export
+*.local.md
+*.local.*
+profile.local.*
+*_profile.md
+!**/templates/*
+tracker-*.csv
+*.pdf
+*.docx
+
+# Build output
+*.skill
+dist/
+
+# Skill-creator workspaces
+*-workspace/
+
+# Python / Node / OS
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db
