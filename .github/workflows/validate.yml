@@ -1,0 +1,53 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Validate the skill
+        run: python3 tools/validate_skill.py skills/job-search-autopilot
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Check the browser script parses
+        run: node --check skills/job-search-autopilot/scripts/workable_search.js
+
+  package:
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build job-search-autopilot.skill
+        run: |
+          mkdir -p dist
+          cd skills
+          zip -r ../dist/job-search-autopilot.skill job-search-autopilot \
+            -x '*/__pycache__/*' -x '*/evals/*'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: job-search-autopilot-skill
+          path: dist/job-search-autopilot.skill
