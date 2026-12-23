@@ -25,6 +25,12 @@ Verdicts
   same-company  same company, different role: fine to proceed, but worth a glance
   new           not in the tracker
 
+Actions (from the status of the duplicate and similar rows)
+  skip    one of them is Applied, Declined or has an unknown status
+  resume  one is In progress: read its Notes and finish the missing step
+  retry   all are Not applied: try again if what blocked it has changed
+  apply   nothing similar in the tracker
+
 Row numbers are 1-based sheet rows (the header is row 1), so they match what you see in the sheet.
 Only the Python standard library is used.
 """
@@ -37,6 +43,7 @@ import csv
 import json
 import re
 import sys
+import unicodedata
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -48,6 +55,7 @@ LEGAL_WORDS = {
 ROLE_STOPWORDS = {"and", "of", "the", "for", "a", "an", "to", "in", "at", "with", "amp"}
 SENIORITY = {"senior", "junior", "associate", "assistant", "deputy", "principal", "lead", "head",
              "chief", "executive", "group", "staff", "i", "ii", "iii"}
+NON_WORD_RE = re.compile(r"[\W_]+")  # keeps letters and digits of every alphabet
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 HYPERLINK_RE = re.compile(r'^=HYPERLINK\(\s*"[^"]*"\s*[,;]\s*"(?P<label>[^"]*)"\s*\)\s*$', re.I)
 
@@ -84,20 +92,60 @@ def cell(row: list[str], idx: int | None) -> str:
 
 # ---------------------------------------------------------------- normalising
 
+# Placeholder employers: two "Confidential (via X)" rows are not the same company.
+PLACEHOLDER_RE = re.compile(r"\b(confidential|undisclosed|stealth|anonymous|recruiter|recruitment agency)\b", re.I)
+CLIENT_RE = re.compile(r"\bclient\b\s*[:\-]\s*([^)\]]+)", re.I)
+
+
+def client_name(name: str) -> str:
+    """The named client in "Recruiter (client: X)", or "" when there is none."""
+    m = CLIENT_RE.search(name)
+    if not m or PLACEHOLDER_RE.search(m.group(1)):
+        return ""
+    return norm_company(m.group(1))
+
+
+def same_employer(a: str, b: str) -> bool:
+    """Compare two raw company cells, allowing for hidden employers and recruiters' clients."""
+    ca, cb = client_name(a), client_name(b)
+    if ca and cb and not same_company(ca, cb):
+        return False
+    bare_a, bare_b = (re.sub(r"\(.*?\)|\[.*?\]", " ", x) for x in (a, b))
+    if PLACEHOLDER_RE.search(bare_a) or PLACEHOLDER_RE.search(bare_b):
+        full_a, full_b = (NON_WORD_RE.sub(" ", fold(x)).strip() for x in (a, b))
+        return full_a == full_b
+    return same_company(norm_company(a), norm_company(b))
+
+
+def action_for(statuses: list[str]) -> str:
+    """What to do about an opening, given the statuses of its duplicate and similar rows."""
+    if not statuses:
+        return "apply"
+    known = {s.strip().lower() for s in statuses}
+    if known - {"in progress", "not applied"}:
+        return "skip"
+    return "resume" if "in progress" in known else "retry"
+
+
+def fold(text: str) -> str:
+    """Lower-case and unify look-alike characters, in any alphabet."""
+    return unicodedata.normalize("NFKC", text).casefold()
+
+
 def norm_company(name: str) -> str:
-    name = name.lower()
+    name = fold(name)
     name = re.sub(r"\(.*?\)|\[.*?\]", " ", name)  # bracketed notes: "(client confidential)"
-    name = re.sub(r"[^a-z0-9]+", " ", name)
+    name = NON_WORD_RE.sub(" ", name)
     words = [w for w in name.split() if w not in LEGAL_WORDS]
     return " ".join(words) or name.strip()
 
 
 def norm_role(title: str) -> str:
-    title = title.lower().replace("&", " and ")
+    title = fold(title).replace("&", " and ")
     title = re.sub(r"\bsr\b\.?", "senior", title)
     title = re.sub(r"\bjr\b\.?", "junior", title)
     title = re.sub(r"\bmgr\b", "manager", title)
-    title = re.sub(r"[^a-z0-9]+", " ", title)
+    title = NON_WORD_RE.sub(" ", title)
     return " ".join(w for w in title.split() if w not in ROLE_STOPWORDS)
 
 
@@ -155,7 +203,7 @@ class Tracker:
         self.c_date = find_col(h, ("applied on", "date", "applied"), None)
         self.c_platform = find_col(h, ("platform", "source"), None)
         self.index = [
-            (i + 2, norm_company(cell(r, self.c_company)), norm_role(cell(r, self.c_role)), r)
+            (i + 2, norm_role(cell(r, self.c_role)), r)
             for i, r in enumerate(self.rows)
             if cell(r, self.c_company).strip() or cell(r, self.c_role).strip()
         ]
@@ -171,11 +219,11 @@ class Tracker:
         }
 
     def check(self, company: str, role: str) -> dict:
-        nc, nr = norm_company(company), norm_role(role)
+        nr = norm_role(role)
         rank = {"duplicate": 3, "similar": 2, "same-company": 1}
         matches = []
-        for sheet_row, rc, rr, raw in self.index:
-            if not same_company(nc, rc):
+        for sheet_row, rr, raw in self.index:
+            if not same_employer(company, cell(raw, self.c_company)):
                 continue
             kind = role_verdict(nr, rr) or "same-company"
             matches.append((rank[kind], kind, self.describe(sheet_row, raw)))
@@ -185,6 +233,7 @@ class Tracker:
             "company": company,
             "role": role,
             "verdict": verdict,
+            "action": action_for([m[2]["status"] for m in matches if m[0] >= 2]),
             "matches": [dict(m[2], match=m[1]) for m in matches[:8]],
         }
 
@@ -225,7 +274,7 @@ def load_candidates(path: Path) -> list[dict]:
 
 def print_text_check(results: list[dict]) -> None:
     for res in results:
-        print(f"[{res['verdict'].upper()}] {res['company']} | {res['role']}")
+        print(f"[{res['verdict'].upper()} -> {res['action']}] {res['company']} | {res['role']}")
         for m in res["matches"]:
             print(f"    row {m['row']} ({m['match']}): {m['company']} | {m['role']} | "
                   f"{m['status']} | {m['applied_on']}")

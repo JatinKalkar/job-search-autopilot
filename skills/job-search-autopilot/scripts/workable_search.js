@@ -2,40 +2,43 @@
 // javascript tool (it uses a same-origin fetch, so it must run on that site).
 //
 // It queries the board's JSON feed for every title x place, keeps postings whose location
-// text matches ALLOWED (the candidate's country, "Worldwide", their region...), and returns
+// text names an allowed place (the candidate's country, "Worldwide", their region...), and returns
 // one line per unique posting plus counts for the summary.
 //
 // The feed (/api/v1/jobs) is undocumented and may change. If it errors, fall back to the
 // search page: https://jobs.workable.com/search?query=<title>&workplace=remote
 //
-// Edit the CONFIG block for the candidate, then paste the whole file as the script.
-// The values below are an EXAMPLE (a creative professional in India who also targets the
-// UAE); replace titles, searches and the allowed pattern with the profile's own.
+// Fill in the CONFIG block from the candidate's profile, then paste the whole file as the script.
+// It is blank on purpose, and the script stops if you leave it that way.
+//
+// Example for a nurse in Ireland who would also work in the UK:
+//   titles:   ["staff nurse", "clinical nurse manager"],
+//   searches: [{ workplace: "", location: "Dublin" }, { workplace: "", location: "London" }],
+//   allowedPlaces: ["ireland", "dublin", "united kingdom", "london"],
+// Example for remote work from Brazil: workplace "remote" with location "", and
+//   allowedPlaces: ["brazil", "latin america", "latam", "worldwide", "anywhere", "global"],
 
 const CONFIG = {
-  titles: [
-    "creative director", "creative strategist", "head of content", "content strategist",
-    "content lead", "brand strategist", "brand manager", "video producer", "creative producer",
-    "social media manager", "influencer marketing manager", "creative operations",
-  ],
+  titles: [],        // target and alternative titles from the profile
   // Each search: workplace "remote" | "hybrid" | "on_site" | "" and an optional location.
-  searches: [
-    { workplace: "remote", location: "" },
-    { workplace: "remote", location: "India" },
-    { workplace: "", location: "Mumbai" },
-    { workplace: "", location: "Dubai" },
-  ],
+  searches: [],
+  allowedPlaces: [], // keep postings whose location names one of these, matched as whole words
+  excludeTitleWords: [], // optional: drop titles containing these whole words, e.g. ["intern"]
   dayRange: 7,
-  // Postings are kept when their location text or URL matches this pattern.
-  allowed: /india|mumbai|pune|dubai|abu dhabi|united arab emirates|uae|worldwide|anywhere|global|apac|asia/i,
-  // Titles matching this are dropped as out of level or domain (edit to taste).
-  exclude: /\bintern(ship)?\b|\bjunior\b|\bjr\b|\btrainee\b|\bvideo editor\b|\bmedia buyer\b/i,
   delayMs: 400, // be polite between requests
 };
+
+// Whole words only, in any alphabet: "india" must not match "Indiana".
+const wordsPattern = (words) => new RegExp(
+  `(?<![\\p{L}\\p{N}])(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}\\p{N}])`, "iu");
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function workableSweep(cfg) {
+  const missing = ["titles", "searches", "allowedPlaces"].filter((k) => !cfg[k].length);
+  if (missing.length) throw new Error(`Fill in CONFIG from the profile first: ${missing.join(", ")}`);
+  const allowed = wordsPattern(cfg.allowedPlaces);
+  const exclude = cfg.excludeTitleWords.length ? wordsPattern(cfg.excludeTitleWords) : null;
   const seen = new Map();
   let fetched = 0, restricted = 0, excluded = 0;
   const errors = [];
@@ -51,19 +54,21 @@ async function workableSweep(cfg) {
         const data = await res.json();
         for (const job of data.jobs || []) {
           fetched++;
+          // Only the place part of the URL: the rest holds the title and company name.
+          const slugPlace = decodeURIComponent(((job.url || "").match(/-in-(.+?)-at-/) || [])[1] || "")
+            .replace(/-/g, " ");
           const where = [
-            JSON.stringify(job.location || ""), JSON.stringify(job.locations || ""), job.url || "",
+            JSON.stringify(job.location || ""), JSON.stringify(job.locations || ""), slugPlace,
           ].join(" ");
           const company = (job.company && (job.company.title || job.company.name)) || "";
           const key = `${(job.title || "").toLowerCase()}|${company.toLowerCase()}`;
-          if (cfg.exclude.test(job.title || "")) { excluded++; continue; }
-          if (!cfg.allowed.test(where)) { restricted++; continue; }
-          const slugPlace = ((job.url || "").match(/-in-(.+?)-at-/) || [])[1] || "";
+          if (exclude && exclude.test(job.title || "")) { excluded++; continue; }
+          if (!allowed.test(where)) { restricted++; continue; }
           const entry = seen.get(key) || {
             title: job.title, company, created: job.created, url: job.url,
             workplace: s.workplace || "any", places: new Set(), matchedQueries: new Set(),
           };
-          entry.places.add(decodeURIComponent(slugPlace).replace(/-/g, " "));
+          entry.places.add(slugPlace);
           entry.matchedQueries.add(title);
           seen.set(key, entry);
         }
@@ -94,4 +99,11 @@ async function workableSweep(cfg) {
   };
 }
 
-await workableSweep(CONFIG);
+// A full sweep takes longer than most browser tools wait (about 45 seconds), so it runs in the
+// background. After a minute, read the result with a second script: window.__workableSweep
+window.__workableSweep = "running";
+workableSweep(CONFIG).then(
+  (r) => { window.__workableSweep = r; },
+  (e) => { window.__workableSweep = { error: String(e) }; },
+);
+"started; read window.__workableSweep in about a minute";
