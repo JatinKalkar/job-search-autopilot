@@ -3,7 +3,7 @@
 <!--
 This file is the single source of truth for one job seeker. The skill answers forms ONLY from
 what is written here and in the CV. Anything left blank is treated as "unknown": the skill will
-skip that question or log the job as Not applied and ask you.
+skip that question if it is optional, or ask you on the question sheet.
 
 Keep your filled-in copy private. Don't commit it to a public repo: save it as
 profile.local.md (git-ignored), as a doc in your Claude Project, or as a private Google Doc,
@@ -20,7 +20,7 @@ Write facts as you would say them to a recruiter. "Not stated" is a fine answer.
 - Current city, country:
 - Time zone (IANA, e.g. Asia/Kolkata, Europe/London):
 - LinkedIn URL:
-- Portfolio URL(s) (Behance, Dribbble, GitHub, personal site):
+- Portfolio URL(s), if your field uses them (Behance, Dribbble, GitHub, personal site):
 - Showreel / work samples URL(s):
 - Other links forms may ask for:
 
@@ -39,7 +39,7 @@ Write facts as you would say them to a recruiter. "Not stated" is a fine answer.
 - Alternative / adjacent titles worth searching:
 - Domain or niche (industries you fit, e.g. ad agencies, fintech, film production):
 - Domains to avoid:
-- Level: (e.g. manager / lead / senior individual contributor)
+- Level: (e.g. internship / entry level / mid / senior / lead / manager / director)
 - Total years of experience:
 - Employment types: (full-time / contract / freelance / part-time)
 - Freelance or equity-only roles acceptable? (yes / no)
@@ -57,7 +57,7 @@ Write facts as you would say them to a recruiter. "Not stated" is a fine answer.
 
 ## 5. Pay and notice
 
-- Current pay (amount, currency, period):
+- Current pay (amount, currency, period; or "not working" / "first job"):
 - Expected pay in home market (amount, currency, period):
 - Pay floor: skip roles showing pay below (amount, currency, period):
 - Expected pay outside home market: (leave blank to use the median-plus rule in salary-rules.md)
@@ -85,9 +85,17 @@ Write facts as you would say them to a recruiter. "Not stated" is a fine answer.
 | Tools used hands-on | |
 | Languages and level | |
 | Highest education | |
+| Licences, registrations, certificates (and expiry) | |
+| Driving licence | |
+| Shifts, nights or weekends OK? | |
 | Comfortable working on-site in <city>? | |
 | Has taken projects from idea to delivery? | |
 | Other recurring questions you've answered | |
+
+Answers given later go in the answer bank (`templates/answer-bank.md`). If the two disagree, the one
+with the newer date wins; tell the candidate.
+
+- Answer bank lives at:
 
 ## 8. Do not claim
 
@@ -103,7 +111,7 @@ Write facts as you would say them to a recruiter. "Not stated" is a fine answer.
 - LinkedIn last? (yes / no)
 - Sources to always include:
 - Sources to skip:
-- Master site list coverage: (rotate across the week / every site every run)
+- Master site list coverage: (rotate across the week / every site every run / off, if you don't want remote work)
 - Company and agency career pages to rotate through:
 - Government pack: (off / jobs / jobs + tenders) Country:
 - Deadline reminders as scheduled tasks? (yes / no)
