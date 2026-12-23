@@ -8,7 +8,7 @@ needs you.
 
 It started as one person's daily job-hunt routine, refined over weeks of real runs, and has been
 generalised so any job seeker can use it: designers, marketers, engineers, producers, career
-changers, in any country.
+changers, students and first-job seekers, in any country.
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Claude skill](https://img.shields.io/badge/Claude-skill-orange.svg)
@@ -28,7 +28,9 @@ changers, in any country.
    pay floor, and actually open to someone where you live?
 5. **Applies persistently and safely.** Tries at least three routes (native apply, the company's
    ATS, the same job on another board, an email draft) before giving up. Every answer comes from
-   your profile, and nothing is invented.
+   your profile, your saved answers or your CV, and nothing is invented. If forms ask something
+   new, you get every question in one message, grouped under each role, company and place. Answer
+   once and it's remembered.
 6. **Logs to your tracker.** Append-only Google Sheet with hyperlinked roles, pay exactly as shown,
    colour-coded rows, and a reason for every "Not applied".
 7. **Reports honestly.** A summary with replies first, applied-vs-target counts, jobs that need
@@ -41,8 +43,8 @@ your top three target roles.
 
 The skill sends applications in your name, so its rules are strict:
 
-- **Only your stated facts.** If a form asks something your profile doesn't answer, it skips the
-  question or logs the job for you, and never guesses.
+- **Only your stated facts.** If a form asks something you haven't answered, it asks you, and never
+  guesses. Opinion answers it drafts wait for your approval.
 - **No accounts, no passwords, no CAPTCHA or bot-check bypasses.** It uses sessions you're
   already signed in to, nothing more.
 - **Never sends email as you** unless you ask for that run. It drafts instead.
@@ -91,12 +93,12 @@ commands, how to read the results, and troubleshooting.
 2. **Connect your tracker.** Point it at an existing Google Sheet or let it create one with the
    standard columns.
 3. **Do a supervised first run.** Say *"Run my job search"* and watch. Answer any new screening
-   questions once; they go into your profile for next time.
+   questions once; they go into your private answer bank for next time.
 4. **Schedule it (optional).** Create a daily scheduled task with the prompt in
    [`templates/scheduled-task-prompt.md`](skills/job-search-autopilot/templates/scheduled-task-prompt.md).
    An evening run means the summary is waiting in the morning.
 
-> Keep your filled-in profile private. It holds your contact details and pay. Don't commit it
+> Keep your filled-in profile and answer bank private. They hold your contact details and pay. Don't commit it
 > to a public repo (`profile.local.md` is git-ignored for exactly this reason).
 
 ## Make it yours
@@ -110,9 +112,10 @@ Everything personal and every preference lives in the profile:
 - **Run preferences:** per-run targets, freshness window, source order, LinkedIn last, full
   coverage vs weekly rotation, government pack, weekly extras, email drafts vs sending.
 
-Regional source packs ship for **India, the Gulf, the UK, the US, Canada, Europe and
-Asia-Pacific**, plus niche boards for creative, film, startup, nonprofit, academic and editorial
-roles. Adding your country or field is a small pull request (see below).
+Regional source packs ship for **India, the Gulf, the UK, the US, Canada, Europe,
+Asia-Pacific, Latin America and Africa**, with a method for any other country, plus boards for
+creative, film, startup, nonprofit, healthcare, teaching, finance, hospitality, science, academic,
+editorial and first-job roles. Adding your country or field is a small pull request (see below).
 
 ## Tracker format
 
@@ -133,6 +136,7 @@ job-search-autopilot/
 │   │   ├── run-checklist.md          # the per-run checklist and task-list template
 │   │   ├── source-catalog.md         # where to search, by region and type, with rotation
 │   │   ├── apply-playbooks.md        # Indeed, LinkedIn, Naukri, ATS forms, email drafts
+│   │   ├── question-sheet.md         # ask everything at once, remember the answers
 │   │   ├── reply-check.md            # inbox replies and job-alert emails
 │   │   ├── tracker-sheet.md          # columns, append-only rules, colours
 │   │   ├── salary-rules.md           # pay filtering and expected-salary answers
@@ -140,7 +144,7 @@ job-search-autopilot/
 │   │   ├── finish-summary.md         # the summary template and coverage checklist
 │   │   ├── discovery-and-cv.md       # hidden roles and weekly CV review
 │   │   └── setup.md                  # first-run setup
-│   ├── templates/                    # profile, example profile, scheduled prompt, sheet header
+│   ├── templates/                    # profile, answer bank, example profile, scheduled prompt, sheet header
 │   └── scripts/                      # tracker dedupe, sheet colours, Workable sweep
 ├── HOW_TO_USE.txt                    # step-by-step guide for job seekers
 ├── tests/                            # unit tests for the scripts

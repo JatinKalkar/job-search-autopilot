@@ -89,7 +89,7 @@ Where the profile is kept
   - Or (Claude Code): a file named profile.local.md next to the skill.
 
 IMPORTANT: keep your profile private. It contains your phone number, email and pay.
-Never upload it to a public GitHub repository.
+Never upload it to a public GitHub repository. The same goes for your answer bank.
 
 Want to see what a good profile looks like? Open
     skills/job-search-autopilot/templates/example-profile.md
@@ -133,9 +133,11 @@ A full run usually takes 30 to 90 minutes. You'll see a task list showing each p
     -> (optional) government jobs -> LinkedIn -> summary
 
 During the first run Claude will probably hit a few questions your profile doesn't answer yet
-(for example "Years of experience with Figma?"). When that happens, the job is logged as
-"Not applied" with the question in the Notes column. Answer the question once, say
-"add that to my profile", and future runs will use it.
+(for example "Years of experience with Figma?"). You get all the open questions in one message,
+grouped under each role, company and place, with a code for each. Reply like this:
+    "A1 Yes, A2 5 years, B1 ok"
+Your answers are saved in your private answer bank, the waiting forms are filled, and you are
+never asked the same question again.
 
 
 7. STEP 5 - SCHEDULE A DAILY RUN (OPTIONAL)
@@ -148,6 +150,7 @@ Or create a scheduled task yourself and paste this prompt (fill in the brackets)
 
     Run the job-search-autopilot skill for [YOUR NAME], unattended.
     - Profile: [where your profile lives].
+    - Answer bank: [where your answer bank lives].
     - Tracker: Google Sheet [spreadsheet ID], tab "[tab name]" (sheetId [number]).
     - Today's targets: [N] international and [N] home-country applications.
     Do the full run, then send me the summary notification.
@@ -204,7 +207,8 @@ The summary (phone notification or final message) is in this order:
 
 Status column
     Applied      - the application was submitted and confirmed
-    In progress  - started, or an email draft is waiting, or an employer replied positively
+    In progress  - one step from you will finish it (an answer, a CV upload, a CAPTCHA, a
+                   sign-in, an email draft to send), or an employer replied positively
     Not applied  - found but not submitted; the Notes column says exactly why
     Declined     - the employer said no (a new row is added; the old row is not changed)
 
@@ -225,7 +229,8 @@ Compensation column
 10. KEEPING YOUR PROFILE UP TO DATE
 -----------------------------------
 
-  - Whenever a "Not applied" row asks a question, answer it and say "add that to my profile".
+  - Answers you give to form questions are saved to your answer bank automatically. To change
+    one, just say so: "My notice period is now 30 days."
   - When your situation changes (new pay, new city, visa), tell Claude to update the profile.
   - The profile has a change log at the bottom so you can see what changed and when.
   - The better the profile, the more applications get finished instead of logged.
@@ -253,9 +258,8 @@ Compensation column
     "not reached" lines, then say "Continue the run with the sources you didn't reach."
 
 "Lots of rows say Not applied."
-    Read the Notes. Most will be: a login needed, a question your profile doesn't answer, or a
-    CV upload the browser can't do. Answer the questions once (they go into your profile), and
-    sign in to any site that keeps coming up.
+    Read the Notes. Most will be sites that need an account you don't have, or jobs restricted
+    to people in another country. Sign in yourself to any site that keeps coming up.
 
 "A site says not reached (empty page / blocked)."
     Sites change and some block automated browsing. The skill stops at blocks on purpose.
@@ -284,14 +288,19 @@ Is it safe to let it apply in my name?
     application with a link. Still, read your tracker regularly, especially in the first week.
 
 Does it work outside India?
-    Yes. It has source lists for India, the Gulf, the UK, the US, Canada, Europe and
-    Asia-Pacific, plus boards for creative, film, startup, nonprofit, academic and editorial
-    jobs. Tell Claude your country and target regions during setup.
+    Yes. It has source lists for India, the Gulf, the UK, the US, Canada, Europe,
+    Asia-Pacific, Latin America and Africa, and finds the main boards for any other country.
+    Tell Claude your country and target regions during setup.
+
+Does it work for my kind of job?
+    Yes, though how much it can apply to varies. Office and remote jobs have the most online forms.
+    For on-site work such as care, trades or retail it relies on local boards and employers' own
+    sites. Students and first-job seekers can use it too: say so during setup.
 
 Can it apply on every website?
-    No. Sites that need an account you don't have, a CAPTCHA, a payment or a file upload the
-    browser can't do are logged as "Not applied" with the link and the reason, so you can
-    finish in one step.
+    No. If a form needs a CAPTCHA or a file upload, it is left open for you to finish and logged
+    as "In progress". Sites that need a new account or a payment are logged as "Not applied" with
+    the link and the reason.
 
 How does it answer "expected salary" for jobs abroad?
     It looks up the typical pay for that role in that country, adds 10-30% depending on the
@@ -300,7 +309,7 @@ How does it answer "expected salary" for jobs abroad?
 
 Can I share it with friends?
     Yes. Share the skill file or the GitHub link. Each person makes their own profile and their
-    own tracker. Never share your filled-in profile.
+    own tracker. Never share your filled-in profile or answer bank.
 
 Where do I report a broken site or suggest a new one?
     Open an issue on the GitHub repository using the "Add or fix a job source" template.
