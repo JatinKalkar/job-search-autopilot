@@ -4,7 +4,7 @@ description: Runs a complete, repeatable job-search routine for any job seeker. 
 license: MIT
 compatibility: Works best with a Google Sheets connector (tracker), a Gmail connector (reply check and job-alert emails), a browser tool signed in to the candidate's job portals, and optionally the Indeed connector, subagents and scheduled tasks. Degrades gracefully when one is missing.
 metadata:
-  version: 1.0.0
+  version: 1.3.0
   category: productivity
   tags: job-search, careers, automation, applications, tracker
 ---
@@ -32,6 +32,7 @@ reference files only when you reach the step that needs them:
 | Building the run's task list | `references/run-checklist.md` |
 | Choosing where to search | `references/source-catalog.md` |
 | Filling in an application form | `references/apply-playbooks.md` |
+| A form has questions, or the candidate answers some | `references/question-sheet.md` |
 | Checking the inbox | `references/reply-check.md` |
 | Writing to the tracker sheet | `references/tracker-sheet.md` |
 | A form asks for expected salary | `references/salary-rules.md` |
@@ -50,21 +51,23 @@ cannot be taken back. Breaking one of them can cost the candidate an opportunity
 reputation, which is far worse than a missed application.
 
 1. **Only the candidate's stated facts.** Answer every form field and screening question from the
-   profile and the CV. If a question needs a number or claim that is not there (years with a tool,
-   campaign counts, a language, a certification), skip it if optional; otherwise log the job as
-   Not applied and write the question in Notes so the candidate can answer it once and the profile
-   can grow. A made-up answer can get an offer withdrawn later.
+   profile, the answer bank and the CV. If a question needs a number or claim that is not there (years with a tool,
+   campaign counts, a language, a certification), skip it if optional; otherwise put it on the
+   question sheet and log the job as In progress. The candidate answers once and the answer bank
+   grows. A made-up answer can get an offer withdrawn later.
 2. **No accounts, passwords, CAPTCHAs or bot-check bypasses.** Do not create accounts, type
    passwords, solve CAPTCHAs (unless the platform's own permission card lets you), or get around
    Cloudflare-style checks. Using a session the candidate is already signed in to is fine. If a
-   portal needs more, log Not applied with the link.
+   CAPTCHA or sign-in to an existing account is all that's left, hand it over (Step 5); if it needs
+   a new account, log Not applied with the link.
 3. **Never send email as the candidate unless they asked for that run.** Draft it (resume attached,
    portfolio links in the body) and note the draft in the tracker.
 4. **Append only.** Never edit or overwrite existing tracker rows. Another session or the candidate
    may have moved rows; writing to fixed row numbers corrupts the sheet. Record changes to an old
    job (applied, declined, interview) as a new row.
 5. **Never apply twice.** Check the tracker for the same company and role (including a different
-   grade at the same company) before every Apply click. `scripts/tracker_dedupe.py` does this.
+   grade at the same company) before every Apply click. `scripts/tracker_dedupe.py` does this and
+   says whether to skip, resume or retry.
 6. **Privacy-first consent choices.** On cookie banners click Reject all / Decline optional /
    Necessary only. Never Accept all. If a banner covers a button and has no decline option, click
    the covered button with JavaScript instead of accepting (see `references/apply-playbooks.md`).
@@ -87,7 +90,9 @@ reputation, which is far worse than a missed application.
    authorisation per region, resumes and which to use for which role, stated screening facts,
    things not to claim, source order preferences, per-run targets, and which optional packs
    (government, weekly CV review) are on.
-3. Read the tracker sheet and save it to a file (it gets large). Build the dedupe index:
+3. Load the candidate's answer bank (kept next to the profile). If there is none, create it from
+   `templates/answer-bank.md`. If it has questions waiting and the candidate is present, show them.
+4. Read the tracker sheet and save it to a file (it gets large). Build the dedupe index:
 
    ```bash
    python3 -I scripts/tracker_dedupe.py stats  --sheet /path/to/saved_get_values.json
@@ -127,7 +132,8 @@ cut short still delivers the highest-yield work:
 4. ATS aggregators and feeds (Workable, Greenhouse, Lever, Ashby).
 5. Google Jobs and aggregators (Jooble, Glassdoor).
 6. The master site list (remote boards and remote-friendly company careers pages), using today's
-   rotation slice unless the profile asks for full coverage every run.
+   rotation slice unless the profile asks for full coverage every run. Skip it, and step 3, when
+   the profile says the candidate doesn't want remote work.
 7. Company and agency career pages in the candidate's niche (rotate 10+ per run).
 8. Optional packs (government jobs, then government tenders).
 9. LinkedIn job listings and hiring posts, if the profile puts LinkedIn last (many candidates do,
@@ -151,13 +157,14 @@ Open each posting before logging or applying. Skip (and note why) when it is:
 
 - closed, expired or 404, or older than about 3 weeks on the live page (a cached snippet saying
   "6 days ago" can be a copy from last year);
-- outside the candidate's domain, or clearly below their level (junior, intern) or above it by a
-  wide margin;
+- outside the candidate's domain, or far from the level in their profile, in either direction
+  (entry-level, internship and trainee roles are right for a candidate who wants them);
 - showing pay below the candidate's floor (write pay exactly as shown; never convert into a guess);
 - restricted in a way the candidate can't meet (nationality, a required language, work
   authorisation they don't have, a time-zone band that is clearly unworkable);
 - on-site in a city the candidate won't work in;
-- already in the tracker.
+- already applied to or declined in the tracker. Rows marked In progress or Not applied can be
+  picked up again if what blocked them has changed.
 
 ### Step 5. Apply, persistently and safely
 
@@ -176,8 +183,28 @@ Platform-by-platform routines (Indeed SmartApply, LinkedIn Easy Apply, Naukri ch
 Workable, Greenhouse/Lever/Ashby, custom company forms, email drafts) are in
 `references/apply-playbooks.md`. Salary questions follow `references/salary-rules.md`.
 
-Log Not applied only when every route failed or the form needs a login, a CAPTCHA, a payment, a
-bot check, or an answer that isn't a stated fact, and say precisely which route failed and why.
+**Ask everything at once.** Before filling forms, collect every question from every shortlisted
+form and show them in one message, grouped under each role, company and place. When the candidate
+replies, save the answers to their answer bank first, then fill all the forms that were waiting.
+Format and steps: `references/question-sheet.md`.
+
+**Human hand-off: leave the browser open.** When a form needs a person (a file upload, an unanswered
+question, a CAPTCHA, signing in to an account they already have), fill everything you can, leave the
+form open and say exactly what to do: which field, which file, which button. Give each waiting form
+its own tab and do the next application in a new one; navigating a waiting tab wipes the form. Tabs
+don't last forever, so always give the link too.
+
+**When you may submit.** Profile, answer-bank and CV facts are already approved, so forms answered
+only from those can be submitted, including in unattended runs. Never submit an answer you drafted
+(opinions, motivation, strengths) until the candidate has approved that text.
+
+**Which status to log:**
+
+| Situation | Status |
+|---|---|
+| Submitted and confirmed | Applied |
+| One human step would finish it (upload, answer, CAPTCHA, sign-in, email draft to send) | In progress, with the step and link in Notes |
+| Every route failed, a new account or a payment is required, or a restriction rules them out | Not applied, with the exact reason |
 
 ### Step 6. Log to the tracker
 
