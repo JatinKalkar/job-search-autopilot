@@ -39,7 +39,14 @@ python3 -I scripts/tracker_dedupe.py check --sheet <saved.json> --candidates can
 `check` matches company and role loosely: it ignores case, punctuation, legal suffixes like
 "Pvt Ltd" and bracketed notes, and it flags the same company with a similar role (another grade
 of the same job). Treat a "similar" hit as a duplicate unless the postings are clearly different
-jobs.
+jobs. Each result also has an action, based on the status of the matching rows:
+
+| Action | Meaning |
+|---|---|
+| skip | already applied to or declined |
+| resume | In progress: read its Notes, then finish the missing step |
+| retry | only Not applied rows: try again if what blocked it has changed |
+| apply | nothing similar in the tracker |
 
 ## Writing safely
 

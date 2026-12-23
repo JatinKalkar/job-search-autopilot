@@ -10,7 +10,10 @@ reads mail; the candidate answers it.
 
 ### Search
 
-Search the last 3 days, leaving out alert newsletters. A Gmail example:
+Search back to the last run, and at least 3 days (a weekly routine needs `newer_than:8d`), leaving
+out alert newsletters. Other mail services (Outlook and so on) work the same way with their own
+search syntax, and employers may write in the candidate's language, so add those phrases too. A
+Gmail example:
 
 ```
 newer_than:3d (unfortunately OR "other candidates" OR "not selected" OR "not shortlisted"
@@ -33,7 +36,7 @@ Search results are previews: open each thread in full before deciding what it sa
 |---|---|---|
 | Rejection | "moving forward with other candidates", "not selected", "regret", "position filled", "decided not to proceed" | Append a Declined row (red) |
 | Positive | interview invite, call request, assessment, "next steps", request for portfolio or details | Append an In progress row; put it first in the summary with date, time and link |
-| Acknowledgement | "thank you for applying", "we received your application" | Nothing to log; it confirms an existing Applied row |
+| Acknowledgement | "thank you for applying", "we received your application" | If the latest row is In progress, the candidate finished it themselves: append an Applied row. Otherwise nothing to log |
 | Unclear | anything else from an employer | Mention it in the summary; don't log |
 
 ### Match and log
@@ -56,7 +59,7 @@ outside the routine.
 
 ### Search
 
-Last 2 days, from the portals the candidate uses. A Gmail example:
+Back to the last run, and at least 2 days, from the portals the candidate uses. A Gmail example:
 
 ```
 newer_than:2d (from:indeed OR from:linkedin OR from:glassdoor OR from:naukri OR from:foundit
@@ -79,6 +82,6 @@ cards (company, title, location, pay, link) with a short script run with `python
    it is open and recent.
 4. Apply under the normal playbooks; log with the right category and Platform set to the portal.
 
-Skip junior, out-of-domain, on-site-elsewhere, equity-only and expired roles, and count them for
-the summary line: `Gmail alerts: <emails read>, <roles found>, <new vs already logged>,
+Skip wrong-level, out-of-domain, on-site-elsewhere, equity-only and expired roles, and count them for
+the summary line: `Job-alert emails: <emails read>, <roles found>, <new vs already logged>,
 <applied>, <skipped and why>`.

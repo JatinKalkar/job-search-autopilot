@@ -6,26 +6,38 @@ saying setup is needed and stop.
 
 ## 1. Build the profile
 
-1. Ask for the CV (an attachment, a Drive file, or a portal link). Read it fully.
+1. Ask for the CV (an attachment, a Drive file, or a portal link). Read it fully. No CV yet? Ask
+   about work, study, volunteering and skills, fill the profile from the answers, and offer to
+   draft a CV from them.
 2. Copy `templates/candidate-profile.md` and pre-fill everything the CV states plainly: titles,
    years, employers, tools, education, links.
 3. Ask only for what the CV can't tell you, in one short batch where possible:
    - target titles and the ones to avoid;
    - cities, regions, remote and relocation preferences;
-   - current pay, expected pay, pay floor, notice period;
+   - current pay, expected pay, pay floor, notice period ("not working at the moment" and "first
+     job" are fine answers: record them, and never invent a current pay);
+   - on-site, hybrid or remote, and any licence or registration the work needs (nursing, teaching,
+     driving, trades);
    - work authorisation for each target region;
    - answers to recurring screening questions (years in key skills, languages);
    - things they do **not** want claimed;
    - run preferences: targets per run, LinkedIn last, email drafts vs sending, government pack,
      weekly extras day, how they want to be notified.
+   Work for any field and any career stage. Don't assume an office job, a portfolio, a degree or
+   remote work, and pick boards for the candidate's own country and field from
+   `references/source-catalog.md`.
 4. Show the filled profile and get a clear "yes, that's right". These facts will be typed into
    forms in the candidate's name.
 5. Save it somewhere every future run can read it:
    - a doc in the candidate's Claude Project (best for scheduled runs bound to that Project);
    - a private Google Doc (read with the Drive connector);
-   - a local `profile.local.md` next to the skill (git-ignored), for Claude Code users.
+   - a local `profile.local.md` next to the skill (git-ignored), for Claude Code users, with
+     `answer-bank.local.md` beside it.
 
-Never put a filled profile in a public repository. It contains contact details and pay.
+Create the answer bank from `templates/answer-bank.md` in the same place, and copy in the answers
+the candidate has already given.
+
+Never put a filled profile or answer bank in a public repository. It contains contact details and pay.
 
 ## 2. Create or connect the tracker
 
@@ -63,5 +75,5 @@ approvals don't get far.
 ## 5. Do a supervised first run
 
 Run once with the candidate watching. Expect questions you couldn't anticipate (a screening
-question about a tool, a language field). Add each answer to section 7 of the profile and a dated
-line to its change log. The profile gets better every run; that is the point.
+question about a tool, a language field). Save each answer to the answer bank
+(`references/question-sheet.md`). It gets better every run; that is the point.

@@ -12,6 +12,7 @@ time).
 ## A. Start
 
 - [ ] Profile loaded and read in full; note anything new since last run (change log)
+- [ ] Answer bank loaded; questions still waiting noted
 - [ ] Tracker read, saved to a file, header checked, dedupe index built
       (`scripts/tracker_dedupe.py stats`)
 - [ ] Today's rotation slice of the master site list noted (`references/source-catalog.md`)
@@ -19,9 +20,9 @@ time).
 
 ## B. Source groups (one task each)
 
-- [ ] **[task] Reply check**: inbox, last 3 days; declines logged red, positive replies logged
+- [ ] **[task] Reply check**: inbox, back to the last run (at least 3 days); declines logged red, positive replies logged
       In progress and flagged for the top of the summary
-- [ ] **[task] Job-alert and recommendation emails**: last 2 days; every fitting role verified
+- [ ] **[task] Job-alert and recommendation emails**: back to the last run (at least 2 days); every fitting role verified
 - [ ] **[task] Home-market boards**: <boards from profile / catalog>, every target title +
       alternative titles, for <preferred cities> and remote-in-country
 - [ ] **[task] Target-region boards**: <regions in order>, each target title
@@ -43,6 +44,7 @@ time).
 - [ ] In domain, at level, pay not below floor (pay written exactly as shown)
 - [ ] Location / remote terms / authorisation workable for the candidate
 - [ ] Not already in the tracker (company + role, including other grades)
+- [ ] Every form question collected; open ones on the question sheet under that role
 - [ ] Applied via route 1 → route 2 → route 3 before any Not applied
 - [ ] Success confirmed from the platform's own evidence
 - [ ] Row appended; Role cell is a working hyperlink; Notes start with the industry and, if not
@@ -58,7 +60,8 @@ time).
 - [ ] Summary sent using `references/finish-summary.md`, replies first, coverage checklist included
 - [ ] Anything the candidate must do themselves listed with links (logins, CAPTCHAs, uploads,
       unanswered screening questions)
-- [ ] New facts the candidate supplied added to the profile's change log
+- [ ] Question sheet sent in one message, grouped by role, company and place
+- [ ] New answers saved to the answer bank; new preferences to the profile's change log
 
 ## E. Red flags that mean "go back"
 
@@ -66,4 +69,4 @@ time).
 - Applied count is 0 but candidates were found (did you try three routes each?).
 - A source group has no line in the summary.
 - A Not applied row has no reason.
-- Any answer typed into a form that you can't point to in the profile or CV.
+- Any answer typed into a form that you can't point to in the profile, answer bank or CV.

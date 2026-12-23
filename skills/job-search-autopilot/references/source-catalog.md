@@ -48,6 +48,10 @@ off.
 
 ## 3. Master site list with weekly rotation
 
+This list is for remote and office-type work. If the profile turns it off, or the candidate's work
+is on-site only (care, trades, retail, driving), skip it, say so in the summary, and spend the time
+on home-market boards and local employers.
+
 A broad list of remote job boards and remote-friendly employers. Checking ~80 sites every run is
 rarely possible in one session, so by default each weekday covers one slice and the whole list is
 covered every week. If the profile says "every site every run", do them all and use subagents.
@@ -60,7 +64,8 @@ Domains are starting points. If one doesn't resolve or redirects, search for the
 and use what you find.
 
 On company careers pages, search for the candidate's function (e.g. creative, content, brand,
-video, marketing, community) rather than their exact title. FlexJobs is subscription-based: read
+video, marketing, community; or finance, support, engineering, operations) rather than their exact
+title. FlexJobs is subscription-based: read
 listings only, never pay or sign up.
 
 | Day | Job boards | Company careers pages |
@@ -143,6 +148,24 @@ board, then the tips that matter.
 - **Seek** (seek.com.au, seek.co.nz), **JobStreet** (Southeast Asia), **Jobsdb** (Hong Kong,
   Thailand), **MyCareersFuture** (Singapore government portal), **LinkedIn**.
 
+### Latin America
+
+- **Computrabajo** (computrabajo.com, country sites), **OCC** (occ.com.mx, Mexico), **Bumeran**
+  (Argentina, Peru and others), **Catho** (catho.com.br) and **Gupy** (gupy.io) for Brazil,
+  **Indeed** country sites, **LinkedIn**.
+
+### Africa
+
+- **Jobberman** (jobberman.com, Nigeria and Ghana), **BrighterMonday** (Kenya, Uganda),
+  **MyJobMag** (myjobmag.com), **Pnet** (pnet.co.za) and **Careers24** (careers24.com) for South
+  Africa, **LinkedIn**.
+
+### Any other country
+
+Search the web for "top job sites in <country>" and "<country> public employment service", open the
+leading results, and add the ones that work to the profile. Search in the local language as well
+as English when the candidate speaks it.
+
 ## 5. Niche and industry boards
 
 Add the boards for the candidate's field to their profile. Some starting points:
@@ -155,6 +178,16 @@ Add the boards for the candidate's field to their profile. Some starting points:
 - **Startups and tech:** Wellfound, Y Combinator Work at a Startup, the monthly Hacker News
   "Who is hiring?" thread.
 - **Nonprofit and impact:** Idealist, Escape the City (escapethecity.org).
+- **Healthcare:** NHS Jobs (jobs.nhs.uk, UK), Health eCareers (healthecareers.com, US), hospital
+  groups' own careers pages.
+- **Teaching:** Tes (tes.com/jobs), school district and local education authority sites.
+- **Finance:** eFinancialCareers (efinancialcareers.com).
+- **Hospitality:** Hosco (hosco.com), Caterer.com (UK), hotel groups' careers pages.
+- **Science and research:** Nature Careers (nature.com/naturecareers).
+- **Trades, retail, logistics, customer service:** Indeed, the public employment service, and large
+  employers' own careers pages. Remote boards rarely carry these.
+- **Students and first jobs:** the college careers office, Handshake (joinhandshake.com),
+  graduate schemes on large employers' careers pages.
 - **Academia:** HigherEdJobs (higheredjobs.com), jobs.ac.uk.
 - **Journalism and editorial:** JournalismJobs (journalismjobs.com).
 
@@ -180,7 +213,7 @@ Zoho Recruit). Use the ATS's own job URL for the tracker link.
 Workable's public job board aggregates thousands of employers and needs no account to browse.
 From a `jobs.workable.com` tab, `scripts/workable_search.js` queries the board's JSON feed
 (`/api/v1/jobs?query=<title>&workplace=remote&day_range=7`, optionally `&location=<place>`) for
-many titles at once. Most remote postings are listed once per country and limited to that
+many titles at once. Fill in its CONFIG from the profile first; it stops if you don't. Most remote postings are listed once per country and limited to that
 country, so keep only those listing the candidate's country, "Worldwide" or a region that
 includes it. The feed is undocumented and may change; if it fails, use the site's search page.
 Applications use the employer's Workable form, usually with no account needed (see

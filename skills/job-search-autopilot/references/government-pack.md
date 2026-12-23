@@ -39,7 +39,10 @@ Always do jobs first, then tenders.
 
 ## India
 
-**Jobs, relevant to media, creative, communications and digital roles.** Check all of these:
+**Jobs, any field.** Start here: National Career Service (ncs.gov.in), UPSC (upsc.gov.in), SSC
+(ssc.gov.in), the state public service commission, and PSU careers pages in the candidate's field.
+
+**Jobs in media, creative, communications and digital.** For candidates in those fields, also check:
 
 - dic.gov.in/jobs (Digital India Corporation: MyGov, BHASHINI, IndiaAI, MY Bharat), every listing page
 - Prasar Bharati (prasarbharati.gov.in, avedan.prasarbharati.org; Doordarshan, All India Radio)
@@ -51,7 +54,8 @@ Always do jobs first, then tenders.
 - Aggregators as leads: freejobalert.com, sarkarijobs.com, mysarkarinaukri.com, rojgarpulse.in,
   govtjobguru.in
 
-**Tenders, relevant to video, film, content, creative, social media, branding and events:**
+**Tenders.** The keyword pages below are for creative and media work; swap in keywords for the
+candidate's own trade:
 
 - govttenders.co.in, tenderdetail.com (keyword pages such as `/Indian-tender/video-production-tenders`,
   `/promotional-video-tenders`, `/documentary-film-tenders`, `/social-media-management-tenders`,

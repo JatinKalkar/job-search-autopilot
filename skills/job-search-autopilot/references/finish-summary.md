@@ -23,8 +23,9 @@ Y home-market roles", else "Partial run: <why>">
 Replies: <n positive (company, role, date/time, link)>; <n declined (company, role)>; <n acks>.
 Applied: International <x>/<target>, Home market <y>/<target>.
 Needs you: <company, role, link, what to do: login / CAPTCHA / upload / answer "<question>">.
+Questions: <n> open across <roles>; full question sheet below or in the final reply.
 Top finds: <company, role, location, pay as shown> x3-5.
-Gmail alerts: <emails read>, <roles>, <new vs already logged>, <applied>, <skipped and why>.
+Job-alert emails: <emails read>, <roles>, <new vs already logged>, <applied>, <skipped and why>.
 <Region> search: <roles found>, <applied>, <drafted>, <skipped and why>.
 Remote-worldwide: <boards checked>, <roles>, <applied>, <skipped and why>.
 ATS feeds (Workable/Greenhouse/Lever/Ashby): <queries>, <roles>, <new>, <applied>.
