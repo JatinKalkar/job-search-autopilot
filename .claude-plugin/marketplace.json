@@ -1,0 +1,25 @@
+{
+  "name": "job-search-autopilot",
+  "description": "Job Search Autopilot: a Claude skill that runs your job search as a daily, auditable routine.",
+  "owner": {
+    "name": "Jatin Kalkar",
+    "url": "https://github.com/JatinKalkar"
+  },
+  "plugins": [
+    {
+      "name": "job-search-autopilot",
+      "description": "Runs your job search as a daily routine: checks replies, searches boards, career pages and ATS feeds, applies using only facts you've given it, logs every opening in a Google Sheet and sends a coverage summary.",
+      "version": "2.0.0",
+      "source": "./",
+      "skills": ["./skills/job-search-autopilot"],
+      "author": {
+        "name": "Jatin Kalkar",
+        "url": "https://github.com/JatinKalkar"
+      },
+      "homepage": "https://github.com/JatinKalkar/job-search-autopilot",
+      "repository": "https://github.com/JatinKalkar/job-search-autopilot",
+      "license": "MIT",
+      "keywords": ["skills", "job-search", "careers", "automation", "applications", "tracker"]
+    }
+  ]
+}
