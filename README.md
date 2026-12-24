@@ -13,6 +13,10 @@ changers, students and first-job seekers, in any country.
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Claude skill](https://img.shields.io/badge/Claude-skill-orange.svg)
 
+<p align="center">
+  <img src="assets/demo.gif" alt="Job Search Autopilot in 30 seconds: it searches, filters, applies and tracks jobs every day" width="300">
+</p>
+
 ---
 
 ## What a run does
@@ -163,6 +167,7 @@ job-search-autopilot/
 │   ├── templates/                    # profile, answer bank, carry-over list, form drafts, prompt, sheet header
 │   └── scripts/                      # tracker dedupe, sheet colours, Workable sweep
 ├── .claude-plugin/                   # plugin and marketplace manifests (one-line install)
+├── assets/                           # demo GIF and social preview image
 ├── HOW_TO_USE.txt                    # step-by-step guide for job seekers
 ├── tests/                            # unit tests for the scripts
 ├── tools/validate_skill.py           # pre-release checks (also run in CI)
