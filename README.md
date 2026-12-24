@@ -74,7 +74,20 @@ The skill sends applications in your name, so its rules are strict:
 [latest release](../../releases/latest) and upload it where you manage skills in Claude's settings
 (your organisation must allow custom skills).
 
-**Claude Code:** copy the skill folder into your skills directory:
+**Claude Code (one line):** install it as a plugin, straight from this repository:
+
+```
+/plugin install job-search-autopilot --marketplace JatinKalkar/job-search-autopilot
+```
+
+On older Claude Code versions, add the marketplace first, then install:
+
+```
+/plugin marketplace add JatinKalkar/job-search-autopilot
+/plugin install job-search-autopilot@job-search-autopilot
+```
+
+Or copy the skill folder by hand:
 
 ```bash
 git clone https://github.com/JatinKalkar/job-search-autopilot.git
@@ -149,6 +162,7 @@ job-search-autopilot/
 │   │   └── setup.md                  # first-run setup
 │   ├── templates/                    # profile, answer bank, carry-over list, form drafts, prompt, sheet header
 │   └── scripts/                      # tracker dedupe, sheet colours, Workable sweep
+├── .claude-plugin/                   # plugin and marketplace manifests (one-line install)
 ├── HOW_TO_USE.txt                    # step-by-step guide for job seekers
 ├── tests/                            # unit tests for the scripts
 ├── tools/validate_skill.py           # pre-release checks (also run in CI)

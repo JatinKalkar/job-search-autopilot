@@ -4,6 +4,12 @@ All notable changes to this skill are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- One-line install for Claude Code: the repository is now a plugin marketplace
+  (`.claude-plugin/plugin.json` and `marketplace.json`).
+
 ## [2.0.0] - 2026-12-24
 
 ### Added
