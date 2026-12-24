@@ -4,7 +4,7 @@ description: Runs a complete, repeatable job-search routine for any job seeker. 
 license: MIT
 compatibility: Works best with a Google Sheets connector (tracker), a Gmail connector (reply check and job-alert emails), a browser tool signed in to the candidate's job portals, and optionally the Indeed connector, subagents and scheduled tasks. Degrades gracefully when one is missing.
 metadata:
-  version: 1.3.0
+  version: 2.0.0
   category: productivity
   tags: job-search, careers, automation, applications, tracker
 ---
@@ -33,6 +33,7 @@ reference files only when you reach the step that needs them:
 | Choosing where to search | `references/source-catalog.md` |
 | Filling in an application form | `references/apply-playbooks.md` |
 | A form has questions, or the candidate answers some | `references/question-sheet.md` |
+| Something is unfinished, or a form is reopened | `references/unfinished-work.md` |
 | Checking the inbox | `references/reply-check.md` |
 | Writing to the tracker sheet | `references/tracker-sheet.md` |
 | A form asks for expected salary | `references/salary-rules.md` |
@@ -92,7 +93,10 @@ reputation, which is far worse than a missed application.
    (government, weekly CV review) are on.
 3. Load the candidate's answer bank (kept next to the profile). If there is none, create it from
    `templates/answer-bank.md`. If it has questions waiting and the candidate is present, show them.
-4. Read the tracker sheet and save it to a file (it gets large). Build the dedupe index:
+   Check the bank before saying a fact is not stated or skipping a job over a requirement.
+4. Load the carry-over list of unfinished sources and forms from earlier runs
+   (`references/unfinished-work.md`). If there is none, create it from the template.
+5. Read the tracker sheet and save it to a file (it gets large). Build the dedupe index:
 
    ```bash
    python3 -I scripts/tracker_dedupe.py stats  --sheet /path/to/saved_get_values.json
@@ -114,6 +118,11 @@ invitations, assessment requests, recruiter questions. Match each to a tracker r
 role. Append a Declined row (red) for each new rejection and an In progress row for each positive
 reply. Never answer employers yourself. Positive replies go first in the final notification
 because they are time-sensitive. Details: `references/reply-check.md`.
+
+### Step 1b. Finish what earlier runs left
+
+Work through the carry-over list before anything new: search the unfinished sources one by one, and
+reopen each waiting form in its own tab and refill it. Details: `references/unfinished-work.md`.
 
 ### Step 2. Recommendation and job-alert emails
 
@@ -191,11 +200,17 @@ Format and steps: `references/question-sheet.md`.
 **Human hand-off: leave the browser open.** When a form needs a person (a file upload, an unanswered
 question, a CAPTCHA, signing in to an account they already have), fill everything you can, leave the
 form open and say exactly what to do: which field, which file, which button. Give each waiting form
-its own tab and do the next application in a new one; navigating a waiting tab wipes the form. Tabs
-don't last forever, so always give the link too.
+its own tab and do the next application in a new one; navigating a waiting tab wipes the form. Leave
+those tabs open when the run ends. Tabs don't last forever, so always give the link too.
+
+**Save and refill.** Save each page's answers before leaving it. Whenever an application form is
+opened, reopened or found empty, refill it at once from the saved draft, the answer bank, the profile
+and the CV, without being asked. Details: `references/unfinished-work.md`.
 
 **When you may submit.** Profile, answer-bank and CV facts are already approved, so forms answered
-only from those can be submitted, including in unattended runs. Never submit an answer you drafted
+only from those can be submitted, including in unattended runs. A box that makes the candidate declare or
+consent to something is theirs to approve: ask first, unless the profile already approves that kind of
+box. Unattended, leave it as the step that needs them. Never submit an answer you drafted
 (opinions, motivation, strengths) until the candidate has approved that text.
 
 **Which status to log:**
@@ -239,8 +254,9 @@ board-by-board coverage checklist, and anything that failed.
 A thorough run takes a while: usually 30–90 minutes with a browser. If you are about to finish in
 a few minutes, you skipped sources or gave up on applications too early; go back. The task list is
 the honest record. If the run truly cannot cover everything (session limits, a connector down, a
-site blocked), finish the highest-yield groups first, then name each group not reached and why in
-the summary, so the next run or the candidate can pick it up. Saying "partial run" plainly is
+site blocked), finish the highest-yield groups first, put the rest on the carry-over list, and name
+each group not reached and why in the summary. Never mark a source's task completed when it was not
+searched. Saying "partial run" plainly is
 always better than implying full coverage.
 
 Things that commonly cut runs short, and what to do instead:
