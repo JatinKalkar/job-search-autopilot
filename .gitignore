@@ -3,6 +3,9 @@
 *.local.*
 profile.local.*
 *_profile.md
+*answer-bank*.md
+*job-search-carry-over*.md
+*job-application-drafts*.md
 !**/templates/*
 tracker-*.csv
 *.pdf

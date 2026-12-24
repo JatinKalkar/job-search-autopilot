@@ -129,7 +129,7 @@ Say:
     "Run my job search."
 
 A full run usually takes 30 to 90 minutes. You'll see a task list showing each part:
-    reply check -> job-alert emails -> job boards -> remote jobs -> company career pages
+    reply check -> unfinished work -> job-alert emails -> job boards -> remote jobs -> company career pages
     -> (optional) government jobs -> LinkedIn -> summary
 
 During the first run Claude will probably hit a few questions your profile doesn't answer yet
@@ -151,6 +151,7 @@ Or create a scheduled task yourself and paste this prompt (fill in the brackets)
     Run the job-search-autopilot skill for [YOUR NAME], unattended.
     - Profile: [where your profile lives].
     - Answer bank: [where your answer bank lives].
+    - Carry-over list and form drafts: [where they live]. Finish these first.
     - Tracker: Google Sheet [spreadsheet ID], tab "[tab name]" (sheetId [number]).
     - Today's targets: [N] international and [N] home-country applications.
     Do the full run, then send me the summary notification.
@@ -185,6 +186,8 @@ Teaching it new facts
 
 Reviewing
     "Which jobs need me to do something?"
+    "Continue with the unfinished sources."
+    "Please continue to fill the form."
     "Show me what you applied to this week."
     "Do my weekly CV review."
 
@@ -307,9 +310,15 @@ How does it answer "expected salary" for jobs abroad?
     company's size, enters it in the currency the form asks for, and writes the working in the
     Notes column. You can set your own figures per region in the profile instead.
 
+What happens to a half-filled form?
+    Its tab stays open and your answers are saved privately. If the browser closes, ask Claude to
+    continue: it reopens the link and fills the form in again. It can't do this while Claude isn't
+    running, and file uploads have to be attached again.
+
 Can I share it with friends?
     Yes. Share the skill file or the GitHub link. Each person makes their own profile and their
-    own tracker. Never share your filled-in profile or answer bank.
+    own tracker. Never share your filled-in profile, answer bank, carry-over list or
+    form drafts.
 
 Where do I report a broken site or suggest a new one?
     Open an issue on the GitHub repository using the "Add or fix a job source" template.

@@ -4,6 +4,29 @@ All notable changes to this skill are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] - 2026-12-24
+
+### Added
+- Carry-over list: sources a run could not finish, and forms waiting for the candidate, are written
+  down and picked up first, one by one, in the next run.
+- Form drafts: answers are saved page by page, and any application form that is reopened or comes back
+  empty is refilled straight away.
+- Unfinished forms keep their own tabs after the run, and tabs are confirmed open before being reported.
+- `references/unfinished-work.md`, plus blank templates for the carry-over list and form drafts.
+- Workday playbook, and safer form filling: fields are targeted by ID and read back.
+
+### Changed
+- "Out of time" is no longer a reason for skipping a source. Each source ends as checked, blocked or
+  carried over, and a task is never marked complete if its source was not searched.
+- The answer bank is checked before a job is skipped over a missing fact.
+- Consent and declaration boxes wait for the candidate, unless the profile already approves them.
+- `.gitignore` also covers filled-in answer banks, carry-over lists and form drafts.
+
+### Upgrading from 1.x
+- Existing profiles, answer banks and trackers work unchanged. The two new files are created on the
+  first run.
+- Add the carry-over line from `templates/scheduled-task-prompt.md` to your scheduled task.
+
 ## [1.3.0] - 2026-12-23
 
 ### Added

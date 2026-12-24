@@ -19,21 +19,23 @@ changers, students and first-job seekers, in any country.
 
 1. **Reply check.** Reads employer replies to past applications. Rejections are logged in red,
    and interview invites go to the top of your summary.
-2. **Job-alert emails.** Turns the recommendation emails portals send you into verified leads.
-3. **Searches every planned source.** Home-market boards, target regions (for example the Gulf),
+2. **Finishes what was left.** Sources and forms the last run couldn't complete come first, and
+   half-filled forms are reopened and refilled from your saved answers.
+3. **Job-alert emails.** Turns the recommendation emails portals send you into verified leads.
+4. **Searches every planned source.** Home-market boards, target regions (for example the Gulf),
    a fully-remote worldwide stream, ATS feeds (Workable, Greenhouse, Lever, Ashby), Google Jobs,
    ~80 remote boards and remote-friendly employers (rotated across the week), your own list of
    companies, optional government jobs and tenders, and LinkedIn last if you prefer.
-4. **Verifies each opening.** Is it still open, recent, in your domain, at your level, above your
+5. **Verifies each opening.** Is it still open, recent, in your domain, at your level, above your
    pay floor, and actually open to someone where you live?
-5. **Applies persistently and safely.** Tries at least three routes (native apply, the company's
+6. **Applies persistently and safely.** Tries at least three routes (native apply, the company's
    ATS, the same job on another board, an email draft) before giving up. Every answer comes from
    your profile, your saved answers or your CV, and nothing is invented. If forms ask something
    new, you get every question in one message, grouped under each role, company and place. Answer
    once and it's remembered.
-6. **Logs to your tracker.** Append-only Google Sheet with hyperlinked roles, pay exactly as shown,
+7. **Logs to your tracker.** Append-only Google Sheet with hyperlinked roles, pay exactly as shown,
    colour-coded rows, and a reason for every "Not applied".
-7. **Reports honestly.** A summary with replies first, applied-vs-target counts, jobs that need
+8. **Reports honestly.** A summary with replies first, applied-vs-target counts, jobs that need
    you (logins, uploads, unanswered questions), and a board-by-board coverage checklist.
 
 Once a week it can also suggest hidden roles you qualify for and write a CV review tailored to
@@ -98,8 +100,8 @@ commands, how to read the results, and troubleshooting.
    [`templates/scheduled-task-prompt.md`](skills/job-search-autopilot/templates/scheduled-task-prompt.md).
    An evening run means the summary is waiting in the morning.
 
-> Keep your filled-in profile and answer bank private. They hold your contact details and pay. Don't commit it
-> to a public repo (`profile.local.md` is git-ignored for exactly this reason).
+> Keep your filled-in profile, answer bank, carry-over list and form drafts private. They hold your contact
+> details and pay. Don't commit them to a public repo (`profile.local.md` is git-ignored for exactly this reason).
 
 ## Make it yours
 
@@ -137,6 +139,7 @@ job-search-autopilot/
 │   │   ├── source-catalog.md         # where to search, by region and type, with rotation
 │   │   ├── apply-playbooks.md        # Indeed, LinkedIn, Naukri, ATS forms, email drafts
 │   │   ├── question-sheet.md         # ask everything at once, remember the answers
+│   │   ├── unfinished-work.md        # carry-over list, saved form drafts, open tabs
 │   │   ├── reply-check.md            # inbox replies and job-alert emails
 │   │   ├── tracker-sheet.md          # columns, append-only rules, colours
 │   │   ├── salary-rules.md           # pay filtering and expected-salary answers
@@ -144,7 +147,7 @@ job-search-autopilot/
 │   │   ├── finish-summary.md         # the summary template and coverage checklist
 │   │   ├── discovery-and-cv.md       # hidden roles and weekly CV review
 │   │   └── setup.md                  # first-run setup
-│   ├── templates/                    # profile, answer bank, example profile, scheduled prompt, sheet header
+│   ├── templates/                    # profile, answer bank, carry-over list, form drafts, prompt, sheet header
 │   └── scripts/                      # tracker dedupe, sheet colours, Workable sweep
 ├── HOW_TO_USE.txt                    # step-by-step guide for job seekers
 ├── tests/                            # unit tests for the scripts
