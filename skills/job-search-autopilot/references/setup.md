@@ -37,7 +37,10 @@ saying setup is needed and stop.
 Create the answer bank from `templates/answer-bank.md` in the same place, and copy in the answers
 the candidate has already given.
 
-Never put a filled profile or answer bank in a public repository. It contains contact details and pay.
+Create the carry-over list and form drafts there too, from `templates/job-search-carry-over.md` and
+`templates/job-application-drafts.md`. Use a `.local.md` ending if you keep them as local files.
+
+Never put any of these filled-in files in a public repository. They contain contact details and pay.
 
 ## 2. Create or connect the tracker
 

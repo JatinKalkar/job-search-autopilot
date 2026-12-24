@@ -6,13 +6,14 @@ profile. Drop the lines for packs the profile turns off; everything else is ever
 
 A source counts as **checked** when it was actually opened or searched in this run, even if it had
 nothing new ("no domain roles" and "0 new, 6 already in tracker" are both checked). It counts as
-**not reached** only with a reason (login wall, paywall, bot check, site down, empty render, out of
-time).
+**not reached** only with a reason: blocked (login wall, paywall, bot check, site down, empty render)
+or carried over to the next run.
 
 ## A. Start
 
 - [ ] Profile loaded and read in full; note anything new since last run (change log)
 - [ ] Answer bank loaded; questions still waiting noted
+- [ ] Carry-over list loaded; one task per entry, ahead of section B
 - [ ] Tracker read, saved to a file, header checked, dedupe index built
       (`scripts/tracker_dedupe.py stats`)
 - [ ] Today's rotation slice of the master site list noted (`references/source-catalog.md`)
@@ -22,6 +23,7 @@ time).
 
 - [ ] **[task] Reply check**: inbox, back to the last run (at least 3 days); declines logged red, positive replies logged
       In progress and flagged for the top of the summary
+- [ ] **[task] Carry-over**: unfinished sources searched one by one; waiting forms reopened and refilled
 - [ ] **[task] Job-alert and recommendation emails**: back to the last run (at least 2 days); every fitting role verified
 - [ ] **[task] Home-market boards**: <boards from profile / catalog>, every target title +
       alternative titles, for <preferred cities> and remote-in-country
@@ -55,7 +57,10 @@ time).
 - [ ] Appended range re-read and correct (no raw formulas, no shifted columns)
 - [ ] New rows coloured (international green, government yellow, declined red)
 - [ ] Deadline reminders created for dated items (pack), no duplicates
-- [ ] Every task in B is complete or has its not-reached reason
+- [ ] Every task in B is checked, blocked (with the reason) or carried over; none marked complete
+      without being searched
+- [ ] Carry-over list and form drafts updated; finished entries removed
+- [ ] Open tabs listed and confirmed: one per unfinished form, each with its next step
 - [ ] Targets: international <x>/<target>, home market <y>/<target>; if short, say why
 - [ ] Summary sent using `references/finish-summary.md`, replies first, coverage checklist included
 - [ ] Anything the candidate must do themselves listed with links (logins, CAPTCHAs, uploads,
@@ -69,4 +74,5 @@ time).
 - Applied count is 0 but candidates were found (did you try three routes each?).
 - A source group has no line in the summary.
 - A Not applied row has no reason.
+- A task is marked complete but its source was never searched.
 - Any answer typed into a form that you can't point to in the profile, answer bank or CV.

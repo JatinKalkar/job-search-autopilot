@@ -14,6 +14,7 @@ no double applications, untick "follow company", confirm success before logging 
 6. foundit
 7. Workable, Greenhouse, Lever, Ashby forms
 8. Custom company forms (Zoho Recruit, Workday, others)
+   - 8a. Workday, step by step
 9. Email applications (draft only)
 10. Recruiter chat-style screeners
 11. When to stop and log Not applied
@@ -43,6 +44,10 @@ redirect only; careers page: Workday account required; Indeed: not listed".
 - **Real typing for stubborn fields.** Some forms ignore programmatic values, or keep a red "This
   field is required" under a field that looks filled (seen on Workable). Click in and type, then
   check the message has gone before calling the form ready.
+- **Target fields by ID, not by position.** Long forms scroll and redraw between clicks, so text can
+  land in the wrong box. Focus and select the field by its `id` with `javascript_tool`, type, then
+  read back every value on the page before moving on.
+- **Reopened or empty form.** Refill it at once (`references/unfinished-work.md`).
 - **Covered buttons.** If a cookie banner or overlay covers the button you need and offers no
   Reject or Necessary-only option, don't accept it. Click the covered button with
   `javascript_tool` (`document.querySelector('<selector>').click()`).
@@ -121,10 +126,32 @@ These ATS forms usually need no account.
 - Fields the profile can't answer (e.g. "years of agency experience" when unstated): leave the
   default if optional and flag it in Notes; if mandatory, add it to the question sheet and log In
   progress.
-- Workday and similar portals usually require creating an account: log Not applied with the link
-  ("account required").
+- Workday and similar portals need an account. If the candidate has one, leave the sign-in page open
+  for them and log In progress; carry on once they are in. If a new account is needed, log Not
+  applied with the link ("account required").
 - A mandatory upload or CAPTCHA left at the end: stop, log In progress, and say what the candidate
   must do.
+
+### 8a. Workday, step by step
+
+Workday forms (`*.myworkdayjobs.com`) run over several pages, usually My Information, My Experience,
+one or two question pages, disclosures and Review.
+
+1. The candidate signs in. Choose "Apply Manually" if it is offered.
+2. **My Experience:** press Add for each job, school and link first, then fill them from the CV.
+   Values set by script can look filled and still fail as "required", so use real typing. Type month
+   and year as digits into the date box, for example `052026`.
+3. **Lists that open while you type** (field of study, skills): type, press Return, then pick the
+   exact match. Close the list before pressing Save and Continue; the first click may only close it.
+4. **Education level:** pick the closest true option. If a diploma isn't listed, use the highest
+   listed level the candidate really holds, and keep the diploma in the Education section.
+5. **Answers can reveal new questions** (for example, "not located there" adds relocation). Re-read
+   the page before saving.
+6. **Read the options, not just the question.** "Willing to relocate?" may really ask who pays. If the
+   options go beyond the saved answer, ask.
+7. **Terms and declarations** are for the candidate to approve.
+8. **Review:** read the whole page against the CV and saved answers, including the address step, before
+   anyone submits.
 
 ## 9. Email applications (draft only)
 

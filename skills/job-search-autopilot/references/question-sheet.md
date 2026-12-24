@@ -82,7 +82,8 @@ Do these in order, in the same turn:
    When unsure, use the company name. A narrow answer can be widened later; a wrong wide one gets
    typed into other forms.
 4. **Fill** every form that was waiting on those answers, not just the one being discussed. If a tab
-   is gone, reopen the link and refill it from the bank.
+   is gone, reopen the link and refill it from its draft and the bank
+   (`references/unfinished-work.md`).
 5. **Submit** only the roles the candidate said to submit. Otherwise leave the form open.
 6. **Confirm** in one short list: what was saved, which forms are filled or submitted, and what is
    still open.

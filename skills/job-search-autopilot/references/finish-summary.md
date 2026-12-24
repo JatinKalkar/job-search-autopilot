@@ -23,6 +23,8 @@ Y home-market roles", else "Partial run: <why>">
 Replies: <n positive (company, role, date/time, link)>; <n declined (company, role)>; <n acks>.
 Applied: International <x>/<target>, Home market <y>/<target>.
 Needs you: <company, role, link, what to do: login / CAPTCHA / upload / answer "<question>">.
+Open forms: <company, role, next step> (tabs confirmed open).
+Carried over: <source (what is left)>, or "nothing".
 Questions: <n> open across <roles>; full question sheet below or in the final reply.
 Top finds: <company, role, location, pay as shown> x3-5.
 Job-alert emails: <emails read>, <roles>, <new vs already logged>, <applied>, <skipped and why>.
@@ -42,7 +44,7 @@ List every planned source group and, inside the master list, every site in today
 of:
 
 - `checked` (searched this run; add "no domain roles" or "0 new" if so)
-- `not reached (<reason>)`: login wall, paywall, bot check, site down, empty render, out of time
+- `not reached (<reason>)`: login wall, paywall, bot check, site down, empty render, or carried over
 
 A source group with no entry is the clearest sign a run was cut short. The candidate (or the
 next run) uses this line to know what still needs looking at.
